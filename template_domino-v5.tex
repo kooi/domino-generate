@@ -1,0 +1,64 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[dutch]{babel}
+\usepackage[left=1.3cm, right=1.3cm, top=0.8cm, bottom=0.8cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{booktabs}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Standaard tekstgrootte ~1.5x groter dan 10pt (15pt met 18pt regelhoogte)
+\newcommand{\dominoFont}{\fontsize{15pt}{18pt}\selectfont}
+\newcommand{\hintFont}{\fontsize{12pt}{15pt}\selectfont}
+
+% Commando voor een enkele dominosteen op de voorkant (exact 9.0cm breed bij 4.5cm hoog, verhouding 2:1)
+\newcommand{\dominosteen}[2]{%
+    \begin{minipage}[t][4.65cm][c]{9.0cm}
+        \centering
+        \dominoFont
+        \begin{tikzpicture}
+            % Buitenrand van de dominosteen (exact 9.0cm breed x 4.5cm hoog)
+            \draw[line width=1.2pt, rounded corners=4pt] (0,0) rectangle (9.0, 4.5);
+            % Scheidingslijn in het midden
+            \draw[line width=1.2pt] (4.5, 0.15) -- (4.5, 4.35);
+            
+            % Linkerhelft (4.5cm breed x 4.5cm hoog beschikbaar)
+            \node[text width=4.25cm, align=center, inner sep=1.5pt] at (2.25, 2.25) {#1};
+            
+            % Rechterhelft (4.5cm breed x 4.5cm hoog beschikbaar -> Opgave_of_Eigenschap_A)
+            \node[text width=4.25cm, align=center, inner sep=1.5pt] at (6.75, 2.25) {#2};
+        \end{tikzpicture}
+    \end{minipage}%
+}
+
+% Commando voor de achterkant van een dominosteen met hint (even pagina's bij dubbelzijdig afdrukken)
+% Gebruikt de volledige breedte (9.0cm) zonder verticale scheidingslijn.
+\newcommand{\hintsteen}[1]{%
+    \begin{minipage}[t][4.65cm][c]{9.0cm}
+        \centering
+        \hintFont
+        \begin{tikzpicture}
+            % Subtiele stippellijn als kader op de achterkant (zonder verticale lijn)
+            \draw[line width=0.6pt, dashed, gray!55, rounded corners=4pt] (0,0) rectangle (9.0, 4.5);
+            
+            % Volledige breedte gecentreerd (x = 4.5, breedte 8.4cm)
+            \node[text width=8.4cm, align=center, inner sep=3pt] at (4.5, 2.25) {%
+                \if\relax\detokenize{#1}\relax\else
+                    \textbf{Hint:}\\[4pt]#1
+                \fi
+            };
+        \end{tikzpicture}
+    \end{minipage}%
+}
+
+\begin{document}
+
+% HIER WORDEN DE DOMINOSTENEN INGEVOEGD DOOR PYTHON
+%%DOMINO_CONTENT%%
+
+\end{document}
